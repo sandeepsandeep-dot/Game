@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+   <link rel="stylesheet" href="style.css">
+<head>
+   <title>Game</title>
+</head>
+
+<body>
+  <center> 
+   <h1>Guess the number from 1 to 10</h1> 
+   <input id="one" type="number" placeholder="Enter the number">
+   <button onclick="check()">check</button>
+   <p id="result">you are wrong/Right!</p>
+   <p id="score"> score:</p>
+  </center> 
+
+<script>
+   //select the input,para
+   var one=document.getElementById("one")
+   var result=document.getElementById("result")
+   var score=document.getElementById("score")
+   var randomNumber= Math.floor(Math.random()*10)+1
+   var  totalscore=10
+
+   function check()
+   {
+      var enterednumber= one.value
+      if(randomNumber==enterednumber)
+      {
+         console.log("Right")
+         result.textContent="Right"    
+         alert("you won...")
+       
+      }
+      else{
+         totalscore=totalscore-1
+         score.textContent="score:"+totalscore
+         result.textContent="Wrong! try again"
+         
+      }
+   }
+
+</script>   
+
+
+</body>
+
+
+</html>
